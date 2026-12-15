@@ -608,6 +608,45 @@
           "sha256": "1167d487e2d84be66a0bdc9dfa21c5c6ec6d86994061b11777ef3a90862500bb"
         }
       ]
+    },
+    "1.0.0": {
+      "notes": "Stable Kit POS Desktop 1.0.0 release. Packaged builds use https://pos.kit.africa by default and ignore development .env files, so tills do not point at localhost. Offline selling supports cash sales, credit sales, quotations, tokens, direct POS mode, restaurant tables/KOT where enabled, Kit Pay mobile money, uppercase KOD invoice numbering, permission-gated device login, cached online receipt layouts rendered locally without per-receipt API calls and automatic sync to the Kit server.\n\nhttps://pos.kit.africa/downloads/pos-desktop/releases.json",
+      "assets": []
+    },
+    "0.9.0-beta.1": {
+      "notes": "First public beta. Full offline selling (single, variable and combo products, modifiers, split bill, KOT/BOT kitchen-and-bar routing, cash registers, multi-row payments, Kit Pay mobile money) with automatic two-way sync to your Kit business the moment a connection is available.",
+      "assets": [
+        {
+          "name": "Kit-POS-0.9.0-beta.1-amd64.deb",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/0.9.0-beta.1/Kit-POS-0.9.0-beta.1-amd64.deb",
+          "sha256": "3ba9a4380f3f666e0beac1d30bcaa2069b0f197b12d9a2b8083f756fb370aca7",
+          "size": 84228092
+        },
+        {
+          "name": "Kit-POS-0.9.0-beta.1-arm64.dmg",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/0.9.0-beta.1/Kit-POS-0.9.0-beta.1-arm64.dmg",
+          "sha256": "a304929772c43675423a127e442250e62a48d0b8bfb248e4aa582749a81d5896",
+          "size": 116558121
+        },
+        {
+          "name": "Kit-POS-0.9.0-beta.1-x86_64.AppImage",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/0.9.0-beta.1/Kit-POS-0.9.0-beta.1-x86_64.AppImage",
+          "sha256": "89b6aaaff2b144181982dc381c468f13f26e00a71fa8647054de745bbcce20a4",
+          "size": 126498966
+        },
+        {
+          "name": "Kit-POS-Setup-0.9.0-beta.1.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/0.9.0-beta.1/Kit-POS-Setup-0.9.0-beta.1.exe",
+          "sha256": "5bb9c48e4b7c085e1575082b688e924eabcdd3cf1068e88268b384af84808dce",
+          "size": 94535128
+        },
+        {
+          "name": "Kit-POS-Setup-0.9.0-beta.1.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/0.9.0-beta.1/Kit-POS-Setup-0.9.0-beta.1.exe.blockmap",
+          "sha256": "cc1787d19b81fca521f65107997f2cc63b5d91fec786b2d5904d1acbad9169fa",
+          "size": 99753
+        }
+      ]
     }
   }
 }
