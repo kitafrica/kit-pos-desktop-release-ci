@@ -1,0 +1,613 @@
+{
+  "product": "Kit POS Desktop",
+  "host": "pos.kit.africa",
+  "current": "3.6.17",
+  "releases": {
+    "3.4.0": {
+      "notes": "Hotel rooms on the till for businesses with Kit Hotel: the Tables screen shows a rooms tab per floor with the guest, the night, the folio balance and any open order, and a room order charges to the room with the guest as the customer. The folio can be settled and the guest checked out from the room card while the till is online, receipts and kitchen tickets print the room and the guest, and room credit limits are shown and honoured in plain words.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-0",
+      "assets": []
+    },
+    "3.4.1": {
+      "notes": "A signed-in admin is no longer locked out by the service-staff PIN gates: the idle auto-lock and the sign-out after an order skip admins, while waiters and other staff behave as before. Nothing else changed in this release.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-1",
+      "assets": []
+    },
+    "3.4.2": {
+      "notes": "The Open register window has a Log out button, so a till can be handed to another Kit user without uninstalling or clearing the app, and the local data stays on the device. The till is quieter on the network: health checks run only after a request has failed, register and sync polls share one refresh and back off when the server is slow, the catalogue is fetched only when it has changed, and a sale the tax authority has locked is no longer retried.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-2",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.2.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.2/Kit-POS-Setup-3.4.2.exe",
+          "size": 198270517,
+          "sha256": "f297ece9ac11679f06a8fd2b2f19bc4a5671f60f827d8a1f71b61b953d9b241d"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.2.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.2/Kit-POS-Setup-3.4.2.exe.blockmap",
+          "size": 208331,
+          "sha256": "9dcbe4bfc451d5138dd2ec68498556e0f83f33b96f02a2094588f4beaee49491"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.2/latest.yml",
+          "size": 375,
+          "sha256": "85a7d5ac1e59cf34d3f9bb250c0d52a07e64a68d1a6fd1e2c93cf01bb31d598d"
+        }
+      ]
+    },
+    "3.4.3": {
+      "notes": "Sales made while the shop hub was switched off are pushed to the hub the moment it answers again, and a bill the server does not recognise is never marked deleted online: only the server's own deleted list can do that. Settings, Sync gains Recover sales flagged deleted online, which un-flags, re-queues and pushes the bills an earlier build wrongly flagged and shows a report; the same pass runs once by itself after updating.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-3",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.3.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.3/Kit-POS-Setup-3.4.3.exe",
+          "size": 198281671,
+          "sha256": "aca950856e21ba71dab389807867e90374f2476a4ec08776a0719277e485923a"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.3.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.3/Kit-POS-Setup-3.4.3.exe.blockmap",
+          "size": 208415,
+          "sha256": "e192b9b5ef041ae7a09b36e526fdeff6734314b2f43e8665364271e2853b1e03"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.3/latest.yml",
+          "size": 375,
+          "sha256": "5873d5560c4e7d42d6f40221b987c6679daade275f10155a6d49ae11f049f70a"
+        }
+      ]
+    },
+    "3.4.4": {
+      "notes": "A till that loses the shop hub keeps working with Kit directly on the same bill, and when the hub comes back it receives the whole bill once; a sale the server does not know yet is never marked deleted, and every saved line and payment is written to disk before the screen says saved and replayed after a restart. The hub holds a live connection to Kit, so a bill opened, paid, voided, merged or split online reaches every till on the next refresh; merged and split bills are shown as such, business and tax settings sync before sales with a new Sync business settings button, and one receipt the till cannot read no longer stops the floor.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-4",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.4.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.4/Kit-POS-Setup-3.4.4.exe",
+          "size": 198311420,
+          "sha256": "d07f7e8d9913747ffc254778bb1b5479521959f78d7e967fac5e736c7139be32"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.4.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.4/Kit-POS-Setup-3.4.4.exe.blockmap",
+          "size": 208353,
+          "sha256": "979a0babf6b24d83a21196ab01b55f09fc52af752bbd0283b277ffefb3b2c9a7"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.4/latest.yml",
+          "size": 375,
+          "sha256": "92862bb4c539c9783f3612dc0d8149fc5ac30d4475fdce074a295eb7a5304161"
+        }
+      ]
+    },
+    "3.4.5": {
+      "notes": "A table bill closed on credit at Kit, on the web or on a till that was working with Kit while the shop hub was unreachable, now frees its table on every till: the hub learns of it on its next pull from Kit and closes its own copy of the bill, so no table stays on the floor plan for ever. The till never disappears behind a Windows prompt at start-up: a downloaded update stays ready and installs only when a person taps Install update now in the update banner or the tray menu, or restarts Kit POS; 3.4.6 brings unattended installs that apply themselves at a quiet moment.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-5",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.5.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.5/Kit-POS-Setup-3.4.5.exe",
+          "size": 198312137,
+          "sha256": "5151443398af40c73cba11e2e1c3856277dd27e650f850d7a598b8be094b6679"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.5.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.5/Kit-POS-Setup-3.4.5.exe.blockmap",
+          "size": 208326,
+          "sha256": "d67cb9de70d76ea7346df5f7a127ef20a2ef457080baf28732d7e644150a518b"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.5/latest.yml",
+          "size": 375,
+          "sha256": "9644567408edb7755a846da456105ca1771c260dd8efb64525e42d85abe49f97"
+        }
+      ]
+    },
+    "3.4.6": {
+      "notes": "A downloaded update now installs itself in the quiet hour (04:00 to 05:00 shop time by default, a till administrator setting under Settings, Updates & About) when the till is quiet: no cart on screen, no payment in progress, nothing sold for twenty minutes; by default that is the only time a till restarts on its own, a till may opt in to quiet daytime hours, and the hub PC installs at its own quiet hour only when it owes Kit nothing and no till has anything waiting. If someone is at the till a full-screen notice counts down from 60 seconds with a Later button (30 minutes, up to three times a day), nobody is asked a Windows question when the till is unattended, every till now tells the office which version it runs and which one is waiting, and this one version still needs one Yes by hand because it is the version that registers the Windows task; from 3.4.7 there is nothing to tap.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-6",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.6.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.6/Kit-POS-Setup-3.4.6.exe",
+          "size": 198332275,
+          "sha256": "85ba8e4eee3a716a80db540e0d67a6e1297531192d5ffa1477c5ad646a864306"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.6.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.6/Kit-POS-Setup-3.4.6.exe.blockmap",
+          "size": 208447,
+          "sha256": "d809821b74808712033acc92ff0dbbe2484f07ba62124efe4fae564d1a823a81"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.6/latest.yml",
+          "size": 375,
+          "sha256": "3d49a2839e46dc28292b7dda8f4a37783f9534f8fbbb5ec0837788d08268e461"
+        }
+      ]
+    },
+    "3.4.7": {
+      "notes": "On a till behind a shop hub, a bill that was split can be merged again: merging a split child, the result of an earlier merge or an ordinary bill with any other bill is no longer refused with \"Bills synced through different servers cannot be merged\"; when the two bills come from different servers the till asks the hub to merge them at Kit and receives the one merged bill, and the two messages that remain only ask you to wait a moment for the hub to catch up, with both bills left exactly as they were. Install the hub machine first, then the tills: 3.4.7 changes the merge request a till sends to its hub, and the hub must understand it before a till sends one; a hub and tills already on 3.4.6 do this on their own, the hub in its quiet hour at 03:45 shop time and the tills in theirs at 04:00 with nothing to tap, a machine still on 3.4.5 or earlier is asked once by Windows (tap Yes on the hub PC first, then on each till), and a till on 3.4.5 or 3.4.6 keeps working against a 3.4.7 hub.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-7",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.7.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.7/Kit-POS-Setup-3.4.7.exe",
+          "size": 198333171,
+          "sha256": "ca11a4afc0044e155f0838c21f613655f92048aa7f325e3e9edd86e84b84b5ec"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.7.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.7/Kit-POS-Setup-3.4.7.exe.blockmap",
+          "size": 208252,
+          "sha256": "1c4e8da4c65e5e86fd0ac4afe379feca506fc6baff860972cecc2cd205f8843b"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.7/latest.yml",
+          "size": 375,
+          "sha256": "41a813647ce9cf844f334b192b6eeb58c5d44e3a20c47a0c37285524a4b5af48"
+        }
+      ]
+    },
+    "3.4.8": {
+      "notes": "Bills split or merged on any till, or through the shop hub, now reconcile on every computer connected to the hub, including when the hub or the internet was away: a bill rung on one till is on the others within seconds, a hub that goes off and comes back, or loses the internet while orders change on both sides, reconciles with Kit without losing a line, tables show only bills within the \"Sales history kept on this device\" window, and customers merged or deleted in Kit disappear from the till's lists. A round sent to a bill that was already settled, split, merged or voided elsewhere is re-homed into a new bill on the same table, with a notice to the waiter and a line for the manager in the Sync Centre; the hub PC prints kitchen tickets, bills and receipts for the Kit POS Mobile phones in the shop. Install the hub machine first, then the tills: a till on 3.4.7 keeps working against a 3.4.8 hub, and a 3.4.8 till facing an older hub keeps selling and asks for a hub update instead of attempting a mixed merge; a hub and tills already on 3.4.6 or 3.4.7 install this on their own in their quiet hour (the hub at 03:45 shop time, the tills at 04:00) with nothing to tap, and a machine still on 3.4.5 or earlier is asked once by Windows (tap Yes on the hub PC first, then on each till).\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-4-8",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.4.8.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.8/Kit-POS-Setup-3.4.8.exe",
+          "size": 198385661,
+          "sha256": "7135822b2171362cb4ad9c4aeff40ac060dce890f93aff1aa641feb4c274a1b5"
+        },
+        {
+          "name": "Kit-POS-Setup-3.4.8.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.8/Kit-POS-Setup-3.4.8.exe.blockmap",
+          "size": 208395,
+          "sha256": "7bd00d2c29574724325721ab7a537b38aa580993676ebdc9e21a23f81f754625"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.4.8/latest.yml",
+          "size": 375,
+          "sha256": "6cb0190ff58ab1fa870791f25f6036e7f2fdc66b322d838548268e25ec6ee960"
+        }
+      ]
+    },
+    "3.5.0": {
+      "notes": "Saving a held bill now keeps changes to its waiter, customer, note or table even when no item changed. Print KOT saves the bill first and prints only what is new for the kitchen. Split and merge results reach the other tills, including after an interrupted connection. Hubs send only changed bills to each till, improving synchronisation in shops with many tills. Idle auto-lock also works when the window is covered or minimised and holds the open bill before signing out. Existing idle-lock choices are kept. Install the hub first, then the tills. With automatic updates enabled, machines on 3.4.6 or later download this release and install during their quiet hour. Earlier versions may need one Windows approval. After installing 3.5.0, future releases support Kit's Update now, Wait for the quiet hour and Skip choices; Update now waits for an attended till to sign out. Existing local data is retained.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-0",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.0.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.0/Kit-POS-Setup-3.5.0.exe",
+          "size": 198404484,
+          "sha256": "fb93932155d301a4b1d2b36f562f5fb92b41a2b754903c9d6c0975fd32e34a90"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.0.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.0/Kit-POS-Setup-3.5.0.exe.blockmap",
+          "size": 208746,
+          "sha256": "cedf5aa9870aed5395c063ac7617d033464e75eb9e895a2c291e59f9ad6cb2c1"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.0/latest.yml",
+          "size": 375,
+          "sha256": "8ad98ea58d26618d1361232b504bee9db3a4f69a884a6b6bce44f370dbdb23dd"
+        }
+      ]
+    },
+    "3.5.1": {
+      "notes": "Bills paid online stay paid online. When a bill was already settled online, the till marks it Paid online instead of taking the payment again, and anything added to it afterwards goes on a new bill. A payment the server refuses because of who took it no longer leaves the bill stuck. In the Sync Center a manager can approve it with their PIN, or unsettle it so the bill goes back to its table (or retires if it is older than the till keeps bills). Hubs with several tills stay in step: an approval or an unsettle made on one till reaches the till that took the money and every other till. Approve and Unsettle check that the business and branch did not change while they were working, so they never touch another business's bills. Kit POS Desktop now includes Kit Remote, so that Kit support can help on the till when you ask. The Kit POS installer carries Kit Remote, checks it and installs it silently during the Kit POS install or update, the same way it installs QZ Tray; the till's nine-digit Kit Remote ID appears under Settings › Updates & About. Nobody can see or control the till unless the person at the till approves the request. Kit support always shows Verified organisation: Kit POS Uganda Limited. To remove Kit Remote, uninstall it in Windows Settings › Apps; Kit POS updates do not put it back. Uninstalling Kit POS leaves Kit Remote installed. IT administrators can turn it off with /NOKITREMOTE or the KitRemote policy ( setup guide ).\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-1",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.1.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.1/Kit-POS-Setup-3.5.1.exe",
+          "size": 320128645,
+          "sha256": "fb01f34d18bea264faa669ee6c6b7c6b25ae9620b0106adbf32a3f3cef6e972e"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.1.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.1/Kit-POS-Setup-3.5.1.exe.blockmap",
+          "size": 334600,
+          "sha256": "c74784e15372d284ea9b2f1f3a5a283250a41d312f03462bd917d7df004c3160"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.1/latest.yml",
+          "size": 375,
+          "sha256": "07eb4d6feee040edc45803ab9bc1ff96bbb724c89c97f1416b96315ee3edad38"
+        }
+      ]
+    },
+    "3.5.2": {
+      "notes": "Merging bills at shops with a hub no longer stops with \"A saved line identity, quantity, unit, price or note differs from Kit\" when Kit and the till hold the same items written differently. Before it merges, the till now reads its copy of each bill the way Kit stores it: an item sold in its own unit is the same as Kit's \"no unit\", a Box or Crate the till has already synced is counted in single items with that unit's size, spaces around a note do not count, and an empty note is the same as no note. A Box or Crate rung on the till and not yet synced is still refused, as before, and merges once the till has synced the bill. The bill's price group is left to Kit, which checks it itself, so a merge is no longer refused because Kit kept no price group or an older one. A merge still stops, with nothing changed on either bill, when Kit and the till really disagree: a different quantity, price, discount, item or note, a change that has not reached Kit yet, or a bill already paid or merged on Kit. Both bills still need the same waiter, customer, service type and tax.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-2",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.2.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.2/Kit-POS-Setup-3.5.2.exe",
+          "size": 320127237,
+          "sha256": "81b701f318552e09a5fceb1dba8a93a53ffb8aae81a24384823b7c7cb2f48a95"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.2.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.2/Kit-POS-Setup-3.5.2.exe.blockmap",
+          "size": 334156,
+          "sha256": "d478a6f91139a9281a07ea18769f09396133921088a0be9379879cc6bf018ca2"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.2/latest.yml",
+          "size": 375,
+          "sha256": "c3b4192437220071c6e736fc5df604f15bffae5ccec07e1a481d2d63f7cfad95"
+        }
+      ]
+    },
+    "3.5.3": {
+      "notes": "Faster catalogues and current prices Product searches and receiving screens page through large catalogues without loading every item into the screen. Startup and background stock updates use bounded batches. Price changes, new products, purchases and stock adjustments refresh within seconds while the till is online and the compatible Kit server is available. Ordinary sales stock changes continue through the regular stock sync. Configure Search offers Contains (the default) and Starts with . This preference stays on the current till. Hover over an order line's price to refresh it from the current selling price, including its selected unit and price group. Existing quantities, notes and approved discounts remain part of the order. Location catalogue rules can exclude products without stock or retain recently transacted products. Allow overselling overrides the in-stock restriction. Discounts and staff permissions Automatic offers support categories, minimum quantities, selected weekdays and a maximum saving per receipt. Bucket offers count equivalent quantities across selling units and follow the shift's opening date when the shift passes midnight. The till verifies automatic savings against the configured rules and keeps exact receipt amounts when a cap leaves a fractional saving per item. Offers require compatible server support and location configuration. Includes the Beida unit-price, Finalize and discount improvements, plus separate permission for reducing a line quantity. Staff without the required permission still need approval for a reduction or line deletion. Cancel retains its original behavior; it does not clear an entire running order. Bills, payments and multiple tills Bill changes synchronize before eligible splits and merges. Shared bills retain line identity, selling units, staff details and payment evidence as changes move between tills, the shop hub and Kit. Conflicting or refused updates stay visible for resolution. Recovery preserves unsent quantities and payments when another device has already changed, paid or fiscalised a bill. Recent shows at most ten completed sales originating from this till. Sync sales from other tills lets a till keep its local sales history focused on its own sales while preserving pending work. With auto-lock off, completing an order clears the screen for the next customer. With auto-lock and its timer on, the timed Log out / New order flow remains available. Fiscal receipts and keyboard operation Receipts show the customer name, use Walk-in Customer when no named customer is selected, and include the customer's TIN when available. Choose the normal receipt flow, Wait for fiscalisation , or a later fiscalised copy. A fiscalisation failure in wait mode releases the ordinary receipt immediately and reports the error. Use Ctrl+F to focus search, Esc to leave search, Ctrl+C for checkout, Ctrl+E or Ctrl+8 for express checkout, and Alt+1–9 to focus an order line. Shortcuts respect active dialogs, text selection and checkout permissions. The login page includes Kit's Mission and Be Great! Installing Update the shop hub first, then the tills. Check Settings → Updates & About for version 3.5.3. Shops migrating from a 3.6.0 Beida custom build need a manual 3.5.3 installation because the updater treats 3.6.0 as newer; keep the existing application data during installation. Finish pending merges before rolling back to an older executable. Older builds cannot resume merge snapshots created with the new database fields; they keep the affected bills held for review. Upgrading to this release preserves pending legacy merges. The matching Kit production backend must be deployed before enabling the new catalogue and basket-offer capabilities. Existing running orders are bills; fiscal receipts are produced only after the sale meets the configured fiscalisation requirements.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-3",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.3.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.3/Kit-POS-Setup-3.5.3.exe",
+          "size": 320548686,
+          "sha256": "615782563b85531e0d3223cc044b97a240578705024c801fb55dea5104cdd6e4"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.3.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.3/Kit-POS-Setup-3.5.3.exe.blockmap",
+          "size": 334763,
+          "sha256": "3819953b02de430001b5563f8097b4ed61aa70b3e2c225cc09d8ad4274c57536"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.3/latest.yml",
+          "size": 375,
+          "sha256": "caaf47395cb07c65bba5563b3ccb76e42e5d06c31c372e1baeee2068b1828e11"
+        }
+      ]
+    },
+    "3.5.4": {
+      "notes": "Hub connection and recovery A newly started, paired hub can receive the signed-in till's Kit credential while it is still catching up. This fixes the startup loop where the hub waited for credentials and the till waited for the hub to finish catching up. Credential recovery retries after interrupted connections and checks the paired shop, branch, till and signed-in operator before accepting an acknowledgment. Shop network status follows the same readiness rules as sale routing. A previously reconciled hub can keep serving the shop during a Kit connection outage. A hub that answers but is still catching up is identified as catching up. Bills already confirmed at Kit can be split or merged directly through Kit while their shop hub is unavailable, including children of an earlier hub split. The handover verifies the bill and its lines before using the cloud identity. Realtime reconnects keep one fallback polling schedule, preventing an interrupted poll from starting duplicate polling loops. Responsive catch-up on busy shops Hub catch-up uses indexed lifecycle lookups and a bounded table-occupancy sweep, reducing repeated scans through historical bills and merge receipts. Catch-up allows health checks and till requests to run between completed bill transactions. Existing transaction durability, split/merge ownership checks and payment protection remain in force. A till edit made while catch-up is running remains protected from an older cloud page, including after the hub folds its own acknowledged payment. Installing Update the shop hub first, then the tills. Check Settings → Updates & About for version 3.5.4 and sign in normally. Keep existing application data during installation. This update retains the catalogue, discount, receipt and staff-permission improvements from 3.5.3. Shops using a 3.6.0 Beida custom build need a manual 3.5.4 installation because the updater treats 3.6.0 as newer. Finish pending merges before rolling back to an older executable. Older builds cannot resume merge snapshots created with the newer database fields; they keep affected bills held for review.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-4",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.4.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.4/Kit-POS-Setup-3.5.4.exe",
+          "size": 320548778,
+          "sha256": "5b85dfb9cffba78cfd3d3ed8381dc86f4c40e9a9c909bc4567fabbc5914f2f21"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.4.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.4/Kit-POS-Setup-3.5.4.exe.blockmap",
+          "size": 334753,
+          "sha256": "09d65eaef6d0d20a897f4f84749a0365e0a15dcc5565977026c66c57450bfe0f"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.4/latest.yml",
+          "size": 375,
+          "sha256": "99c41ff5d4ae119c76d1ce2d90f394596706e0577c170092877e5026b8e7d76b"
+        }
+      ]
+    },
+    "3.5.5": {
+      "notes": "Staff sign-in and split/merge recovery PIN sign-in and Sync logins obtain each eligible staff member’s split and merge credential in the background. Login never waits for credential renewal. Valid credentials are reused until they expire. Renewal keeps the staff member’s identity, permissions and branch, including when several staff share a till. Hub split and merge credentials stay separate from normal sales syncing. Interrupted operations retain their original identity while credentials recover. Held payments A refused payment stays visible when its bill moves between the hub and cloud. Previously hidden holds are recovered from the hub’s matching bill, with the original payment details preserved for an authorized person to approve or unsettle. Recovery does not send a payment automatically. Bills with conflicting local changes remain held for review. Hub responsiveness Startup recovery looks up only bills still awaiting their cloud identity, fixing a database search that could freeze a busy shop’s hub for several minutes after launch. Routine cleanup uses indexed lookups for split and merge history, removing a long pause reproduced on shops with many historical bills. Hub health includes bounded diagnostic details to identify any remaining slow database operation without exposing bills or credentials. Installing Update the shop hub first, then the tills, and check Settings → Updates & About for version 3.5.5. Keep existing application data. Staff continue using their usual PINs; credential acquisition requires a connection to Kit and an authorized till. Cross-staff merges remain subject to the shop’s setting, staff permissions and compatibility of the devices still used there. This update retains the cloud split/merge recovery and other improvements in 3.5.4.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-5",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.5.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.5/Kit-POS-Setup-3.5.5.exe",
+          "size": 320561553,
+          "sha256": "f123aa4bb180ee2c6d384667c6b451402999cff212ecf0a0deeac9820806dd80"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.5.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.5/Kit-POS-Setup-3.5.5.exe.blockmap",
+          "size": 334743,
+          "sha256": "cef7a2035406fd82c61cbb83eb0c3372040b180e860b922b64ebcd7dd1eeb27a"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.5/latest.yml",
+          "size": 375,
+          "sha256": "c3a67c905dd41754e3af9a9814cbcab7dbac8b5e39f5d47501a0fc2c7da716e9"
+        }
+      ]
+    },
+    "3.5.8": {
+      "notes": "Users in Settings The Users workflow creates staff with a receipt name and role, followed by a PIN and confirmation. Authorized staff can edit users and change confirmed PINs. Existing user permissions and account limits apply; there is no delete action. Offline staff creation uses a previously reserved user slot. Pending changes retain their identity through restart and sync before dependent sales. Product correction Manage stock can be changed when correcting a local product conclusively refused by Kit. The corrected setting is saved and sent with the same product identity before waiting bills. Existing bill prices, taxes and quantities are preserved. This release retains the startup and performance repairs introduced in 3.5.7. Responsive catalogue browsing Catalogue browsing, searching and category scans run in a separate, bounded reader using the till's local database. Price, stock and selling-unit changes during a read trigger a fresh read so the returned page stays consistent. Staff, permission and branch changes are checked before returning results. Local stock commitments and temporary receipts are calculated with catalogue prices in the background. Hub health checks use indexed review lookups, reducing repeated work as sale history grows. Faster, more reliable printing Bills, receipts and kitchen tickets reuse one fresh configuration per document. Kit starts an installed QZ Tray when needed, shares concurrent connection attempts and checks that the connection is ready before printing. Stalled connection setup is cancelled safely; a submitted print job is never automatically sent again because setup timed out. QZ startup runs in the background and does not delay staff login or change saved printer selections. Quieter subscription checks Active tills use their saved subscription expiry and check in the background every five to six minutes. Changes to business settings can trigger an earlier silent check. Staff PIN changes no longer trigger subscription rechecks, and temporary checkpoint contention or a delayed screen response cannot briefly replace valid access with the subscription page. Expiry still applies at its saved deadline. The Already subscribed button remains available for immediate renewal checks.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-8",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.8.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.8/Kit-POS-Setup-3.5.8.exe",
+          "size": 320654420,
+          "sha256": "9c338e0d9f5679b4395e1e9849c3125d5cea4f810dd0e683b1258d71e789a868"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.8.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.8/Kit-POS-Setup-3.5.8.exe.blockmap",
+          "size": 334905,
+          "sha256": "2dfbf119109ac06962c0b1419ce616643bdf327d5ea855be7f83476c35cadeb4"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.8/latest.yml",
+          "size": 375,
+          "sha256": "804efc164f37d18e9970bc1039a46301656ce16ac47968a08dc64db8d8750512"
+        }
+      ]
+    },
+    "3.5.9": {
+      "notes": "Restores products under All categories and saved items when opening table bills after updating to 3.5.8. Saved bills can open while the product suggestions are still loading or temporarily unavailable. Catalogue reads show a loading message or a retry button, and retrying keeps the open bill unchanged. A bill is restored only when all its saved item details are available, so unreadable items cannot silently disappear from the cart. Includes the Users, product correction, printing, performance and quieter subscription checks from 3.5.8. Existing bills, prices and payments are preserved.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-5-9",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.5.9.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.9/Kit-POS-Setup-3.5.9.exe",
+          "size": 320659535,
+          "sha256": "a5cc335264dde97e4c566d472951de41f14d64c27dc4fdc36ae2650693994065"
+        },
+        {
+          "name": "Kit-POS-Setup-3.5.9.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.9/Kit-POS-Setup-3.5.9.exe.blockmap",
+          "size": 334644,
+          "sha256": "36e7826f81318353d731fa2e7ec8f6728da4eb3a2e98e2b5cc334859dba29c3a"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.5.9/latest.yml",
+          "size": 375,
+          "sha256": "b4d519b2b8f8b4a65dd32da933bb3ebba4ba1b22e0d60dac71a83bebcc738f7e"
+        }
+      ]
+    },
+    "3.6.0": {
+      "notes": "A fresh sign-in welcome: a transparent liquid-glass smiley with Be Great! underneath replaces the mission heading and text. The lightweight illustration stays clear in light and dark themes and uses no continuous animation. The bundled Kit sign-in logo is also easier to read in dark mode; business logos keep their original appearance. Includes the catalogue and saved table-order repairs from 3.5.9, together with the local catalogue, printing, Users, product correction and quieter subscription improvements delivered in 3.5.8. Bundles Kit Remote 1.2.6 with a separate window for each support session, one approval for screen and file access, and clear controls to end a session or revoke access.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-0",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.0.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.0/Kit-POS-Setup-3.6.0.exe",
+          "size": 312288477,
+          "sha256": "3354d6d3e3b4c102e26c7417bd1234b1cd565ac3c8bcb4af75d5f609e21fc263"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.0.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.0/Kit-POS-Setup-3.6.0.exe.blockmap",
+          "size": 326643,
+          "sha256": "b02203006aec5186befdbeb0ca94125c90b9ee655a001e4878745b5e0f5d22cc"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.0/latest.yml",
+          "size": 375,
+          "sha256": "10b467d90c4e54ff0b9ff5383dc99425f71dbfbcba1df7d8d64357d89358de98"
+        }
+      ]
+    },
+    "3.6.1": {
+      "notes": "Fixes workspace access checks that could keep a till on Verify your subscription even when its business had active access. Checks use the business selected on that till, including when the account can access several businesses. Preserves valid access saved by 3.6.0 when upgrading and restarting offline. Access records remain tied to their original business, workspace and till. Includes the liquid-glass smiley and Be Great! welcome, existing performance and workflow improvements, and Kit Remote 1.2.6.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-1",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.1.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.1/Kit-POS-Setup-3.6.1.exe",
+          "size": 312292942,
+          "sha256": "16662ea70cad4b7000a7e26a658bea53765a1b0c3e632331439185aebefeff14"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.1.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.1/Kit-POS-Setup-3.6.1.exe.blockmap",
+          "size": 326869,
+          "sha256": "79f9645d4554f7d9bce13196af56d4fb5b3fe7d8bf2e51048ae4874575c31011"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.1/latest.yml",
+          "size": 375,
+          "sha256": "68d10fb0beda74702fe53af58f4ae92a6dc4c3d3fe1f35b1e858126c450c3ec3"
+        }
+      ]
+    },
+    "3.6.2": {
+      "notes": "Keeps a verified, active subscription available during Kit outages, temporary access errors and computer sleep. Background checks stay quiet, and saved bills remain available through offline restart until the paid term ends. Correctly counts time spent asleep, including when the screen refreshes before Windows reports that the computer has resumed. Confirmed suspension and the subscription expiry still take effect. If an earlier version already left this till on Verify your subscription , connect to Kit and select Already subscribed once to refresh its saved verification. Includes the existing performance and workflow improvements, the liquid-glass Be Great! welcome, and Kit Remote 1.2.6.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-2",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.2.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.2/Kit-POS-Setup-3.6.2.exe",
+          "size": 312288800,
+          "sha256": "613de07af830192514c61f9d5bcd1b2abe080d2791c62eb4c1f832d4c9e398f0"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.2.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.2/Kit-POS-Setup-3.6.2.exe.blockmap",
+          "size": 327337,
+          "sha256": "fb776f76157ce0034327150a867eaa5e1d336911601a88edc42f8304dc95079c"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.2/latest.yml",
+          "size": 375,
+          "sha256": "5f5ff5cb2112f84cdc6247dfc67fda9988c9e7fbafa275a5338abca408b5163d"
+        }
+      ]
+    },
+    "3.6.7": {
+      "notes": "Enterprise shop hubs stop retrying a sale when the workspace confirms that its invoice was cancelled or the bill was voided online. The hub keeps the original sale and payments in its history. A network error leaves the sale queued for retry.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-7",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.7.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.7/Kit-POS-Setup-3.6.7.exe",
+          "size": 350015203,
+          "sha256": "3a074482a06eb08182c3446fdc6783cdead57f78d85f73a80d533f1f0d361eeb"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.7.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.7/Kit-POS-Setup-3.6.7.exe.blockmap",
+          "size": 364561,
+          "sha256": "a382a4daf2d5cecbac57309577837cccde507a73b25e034d26f0dbd39c1091ab"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.7/latest.yml",
+          "size": 375,
+          "sha256": "174d1b29fa63ad90c70989b7c78eaebd9d1c43cd38d1ed6460d6fbad2f293d15"
+        }
+      ]
+    },
+    "3.6.8": {
+      "notes": "Sync Center shows the balance still owed on a queued credit sale or partial payment. The till can finish syncing a settled bill using its original payment records, including payments made with the branch’s custom payment methods. A till with the mobile print relay enabled can collect print requests for its branch. When a cashier adds to an order, kitchen tickets show the additional quantities. The open-bill copy limit counts copies requested from Desktop and Mobile together. The shop hub preserves the original opening date when a bill is settled on a phone.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-8",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.8.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.8/Kit-POS-Setup-3.6.8.exe",
+          "size": 350955993,
+          "sha256": "1cee48b501e69fb6f00b71b6e6b257c24730b8707d70c50b002338a82a0304be"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.8.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.8/Kit-POS-Setup-3.6.8.exe.blockmap",
+          "size": 365322,
+          "sha256": "a20bdf35c473b7b11ab3e772f65c6617cdda8c4ebf2037a49696b20a5786837b"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.8/latest.yml",
+          "size": 375,
+          "sha256": "30d20ebd275974a341f72bf6402c9b8151ab1c34c6168b84b8b74a1df3b88256"
+        }
+      ]
+    },
+    "3.6.9": {
+      "notes": "The register uses the displayed catalogue price for each selling unit. At USh 5,000 per piece, 17 pieces total USh 85,000. Price inc. tax and Quantity accept addition, subtraction, multiplication and division. Manually entered unit prices keep up to nine decimal places. Editing an enabled subtotal recalculates the unit price and keeps the quantity. Hover over the price or tab into it to reveal the refresh button on its right.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-9",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.9.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.9/Kit-POS-Setup-3.6.9.exe",
+          "size": 350084697,
+          "sha256": "ecd45d4365fd3c3b807b88feacb14ab29ba3d9c268d6b6d5278178e2c2081d34"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.9.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.9/Kit-POS-Setup-3.6.9.exe.blockmap",
+          "size": 364779,
+          "sha256": "be7eb6bfa1ddae29cc77153aed6430c9071275dfa43eca0297139372a6255f48"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.9/latest.yml",
+          "size": 375,
+          "sha256": "31739a90ec50fef4b8a70ef6ca4edfd9b4637cf2bbbf9c0a4675fa3e7f53b901"
+        }
+      ]
+    },
+    "3.6.11": {
+      "notes": "Shared tills print bills under the signed-in cashier’s copy allowance. Editing an enabled subtotal adjusts quantity and keeps the tax-inclusive unit price. The cashier can delete a digit in an amount that contains thousands separators. Tables keeps in-progress edits during a refresh. Staged Windows updates continue after the cashier closes Desktop.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-11",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.11.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.11/Kit-POS-Setup-3.6.11.exe",
+          "size": 350102089,
+          "sha256": "86b0eca10ba8b3449005a7da63e4d1542143038ca170c28f2a66d1cf2bbe8cb0"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.11.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.11/Kit-POS-Setup-3.6.11.exe.blockmap",
+          "size": 365566,
+          "sha256": "fd6be6849365f488d9d39c01c2a62cdfcd6d9357cf84c63c5b5c4ff36ee8155a"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.11/latest.yml",
+          "size": 378,
+          "sha256": "841ec637163a8db367042ca052b47d4720f5317bfccb4b3563cc3da3684d9489"
+        }
+      ]
+    },
+    "3.6.14": {
+      "notes": "Kitchen and bar tickets show the ticket date and the original posting time for each round. Two drinks posted at 10:15am and one added at 11:30am keep those times on a reprint. Older items without a recorded time show “Time unknown”. When the Hub is slow, tills can open Tables using locally saved orders. At paired sites, update the computer running the shop Hub first, then update the tills. If an open bill is waiting for the Hub to confirm kitchen quantities, reconnect the original Hub and press Token. If the bill was paid during the outage, open Orders and look under Kitchen tickets to check . When the original Hub is back, choose Check and send missing servings . If a printer lost its connection after accepting a ticket, check the paper with the kitchen or bar before requesting another copy. A cashier signed in by PIN can print a paid receipt when an older saved sign-in has expired. If receipt printing fails after a payment, Desktop shows the invoice number and the reason so the cashier can check the paper.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-14",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.14.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.14/Kit-POS-Setup-3.6.14.exe",
+          "size": 350141554,
+          "sha256": "6f4d700e7feb6ea2bb48993db00c76fc19b4669255c89ee19cc63e7311d50049"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.14.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.14/Kit-POS-Setup-3.6.14.exe.blockmap",
+          "size": 365341,
+          "sha256": "057f4f570d5afce38c242a79c639ca3d679dd09280c65fb20532ee02e1a19364"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.14/latest.yml",
+          "size": 378,
+          "sha256": "29f201b662c5eb8f9409f36b3f18c940e7018a4584d7621ee092e13ff96371b0"
+        }
+      ]
+    },
+    "3.6.15": {
+      "notes": "Open orders have a Print bill action. For a sale settled on credit, choose Reprint in Orders to print the receipt. A sale awaiting its fiscal number prints FISCAL NUMBER PENDING . When URA issues the number, it appears on a reprint. If URA declines the invoice, the receipt reads FISCAL NUMBER NOT ISSUED and asks the customer to report the sale to the office. Use the KOT button to print outstanding station tickets.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-15",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.15.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.15/Kit-POS-Setup-3.6.15.exe",
+          "size": 350154087,
+          "sha256": "3aa64075c8302d68a49c6629ea319790c011ddadcf7bbec0620b25cf0cd4b58f"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.15.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.15/Kit-POS-Setup-3.6.15.exe.blockmap",
+          "size": 365395,
+          "sha256": "a529fc72d5d9fd5a4a8e08ff16a8e51fd58d45bc9d5ae46806efa9a310e1d221"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.15/latest.yml",
+          "size": 378,
+          "sha256": "ea2a239130355ce2e7ddd1f57cab8cac346521baa67298fe8bfcf52e18967595"
+        }
+      ]
+    },
+    "3.6.16": {
+      "notes": "When a cashier prints a first guest bill, it comes out at the till that requested it. Express checkout keeps track of the first receipt while the sale payment is being confirmed. With a compatible Hub, a till can print newly added Bar or Kitchen items during a disconnect and track which station still needs a ticket. Paired tills reconnect when they find the same hosting Cashier at its new network address. Hub notices and cashier actions remain within reach on smaller till screens. The Windows installer includes Kit Remote 1.2.6.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-16",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.16.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.16/Kit-POS-Setup-3.6.16.exe",
+          "size": 350181616,
+          "sha256": "1a7780e9928e1ef4c68e56ff847e809848ef26ea73fd76ccb5f0d456289c5870"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.16.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.16/Kit-POS-Setup-3.6.16.exe.blockmap",
+          "size": 365133,
+          "sha256": "0a584043e5e96478e29e59fccd2839133429e864d2c6c153c21b773973c5c6ec"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.16/latest.yml",
+          "size": 378,
+          "sha256": "c8c32ff6c0bcff11d818306c0326b108a600e1c60d703badf89a8fcf05d901e6"
+        }
+      ]
+    },
+    "3.6.17": {
+      "notes": "On the current bill, tap KOT to post new items. When the button turns gold, press and hold it to print earlier items that still need a Bar or Kitchen ticket. A paired till with a verified station can print an added serving while the Hub is offline. Earlier tickets keep their delivery status, and each serving keeps its original posting time as tills reconnect or a bill is split. When splitting a bill, the last bill receives the quantities left to allocate. The hosting till shows whether its Hub is listening, and paired tills can keep working without repeating the same connection check for each bill request. Seasonal artwork appears on the sign-in screen, on the till and on the Windows shortcut. The Windows installer includes Kit Remote 1.3.0. If the till reopens version 3.6.16 after an update, run the full 3.6.17 installer from Downloads. Our upgrade test confirmed that a held sale and its item were still present after starting 3.6.17.\n\nhttps://kit.africa/resources/downloads/release-notes/#v3-6-17",
+      "assets": [
+        {
+          "name": "Kit-POS-Setup-3.6.17.exe",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.17/Kit-POS-Setup-3.6.17.exe",
+          "size": 350172390,
+          "sha256": "d7e90929e0c2265d2e1a10d69385486b775302ed18710596ee361f0dead8419c"
+        },
+        {
+          "name": "Kit-POS-Setup-3.6.17.exe.blockmap",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.17/Kit-POS-Setup-3.6.17.exe.blockmap",
+          "size": 365523,
+          "sha256": "22603f2016e39193c8611ca712a54229df0cedf4f6b5b8bc68c1c45c2217a37f"
+        },
+        {
+          "name": "latest.yml",
+          "url": "https://pos.kit.africa/downloads/pos-desktop/3.6.17/latest.yml",
+          "size": 378,
+          "sha256": "1167d487e2d84be66a0bdc9dfa21c5c6ec6d86994061b11777ef3a90862500bb"
+        }
+      ]
+    }
+  }
+}

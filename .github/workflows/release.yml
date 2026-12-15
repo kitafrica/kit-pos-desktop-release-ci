@@ -1,0 +1,45 @@
+name: Verify and publish release archives
+on:
+  push:
+    branches: [main]
+    paths:
+      - catalog.json
+      - archive.py
+      - .github/workflows/release.yml
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    outputs:
+      versions: ${{ steps.catalog.outputs.versions }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: catalog
+        run: |
+          python3 -m py_compile archive.py
+          jq -ec '.releases | keys | select(length > 0)' catalog.json | sed 's/^/versions=/' >> "$GITHUB_OUTPUT"
+  archive:
+    needs: catalog
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        version: ${{ fromJSON(needs.catalog.outputs.versions) }}
+    concurrency:
+      group: archive-${{ matrix.version }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify assets and assemble GitHub Release
+        env:
+          VERSION: ${{ matrix.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 archive.py
