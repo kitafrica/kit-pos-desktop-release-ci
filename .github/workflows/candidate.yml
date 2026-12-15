@@ -1,0 +1,50 @@
+name: Test and package Windows candidate
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    if: github.repository == 'kitafrica/kit-pos-desktop' && github.event.repository.private && github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-ci/'))
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Test and package
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run test:update
+          npm run build
+          curl --fail --location --retry 3 --output build/qz-tray-setup.exe 'https://github.com/qzind/tray/releases/download/v2.3.0/qz-tray-2.3.0%2B1-x86_64.exe'
+          printf '%s  %s\n' 01a8ae33da31c78f386ef8335024723f2dd2cb7d8bc44ce33079bf6bc0360011 build/qz-tray-setup.exe | sha256sum --check
+          node scripts/fetch-kit-remote-setup.mjs
+          npx --no-install electron-builder --win nsis --x64 --publish never
+      - name: Check Windows installer
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -LiteralPath 'release' -File -Filter '*.exe')
+          if ($files.Count -ne 1 -or $files[0].Length -lt 1MB) { throw 'Expected one packaged Windows installer' }
+          $stream = $files[0].OpenRead()
+          try {
+            if ($stream.ReadByte() -ne 77 -or $stream.ReadByte() -ne 90) { throw 'Invalid executable header' }
+          } finally { $stream.Dispose() }
+      - name: Retain installer in private caller
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-candidate-${{ github.sha }}
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 3
