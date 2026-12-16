@@ -3,8 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/workflows/windows.yml
-      - windows.py
       - revision.sha256
 permissions:
   contents: read
@@ -30,5 +28,5 @@ jobs:
           node-version: '22'
       - name: Check the approved revision, test and package
         env:
-          ARCHIVE_URL: ${{ secrets.APPROVED_SOURCE_URL }}
+          ARCHIVE_URL: ${{ secrets[format('APPROVED_SOURCE_{0}', github.sha)] }}
         run: python -I windows.py

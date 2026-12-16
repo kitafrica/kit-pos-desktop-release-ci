@@ -1,4 +1,4 @@
-"""Test a single pinned revision on an ephemeral Windows runner."""
+"""Check a pinned revision on a disposable hosted runner."""
 import hashlib
 import os
 from pathlib import Path
@@ -13,7 +13,7 @@ def fetch_source(directory):
     url = os.environ.pop("ARCHIVE_URL", "")
     parts = urlsplit(url)
     revision = parts.path.split("/")[-1]
-    expected = Path("revision.sha256").read_text(encoding="ascii").strip()
+    expected = Path("revision.sha256").read_text(encoding="ascii").splitlines()[0]
     if (parts.scheme != "https" or parts.netloc != "codeload.github.com"
             or parts.path != "/kitafrica/kit-pos-desktop/legacy.tar.gz/" + revision
             or hashlib.sha256(revision.encode()).hexdigest() != expected):
