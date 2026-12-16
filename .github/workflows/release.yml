@@ -19,7 +19,9 @@ jobs:
           persist-credentials: false
       - id: catalog
         run: |
+          set -euo pipefail
           python3 -m py_compile archive.py
+          VERSION="$(jq -er '.current' catalog.json)" python3 archive.py --check
           jq -ec '.releases | keys | select(length > 0)' catalog.json | sed 's/^/versions=/' >> "$GITHUB_OUTPUT"
   archive:
     needs: catalog
