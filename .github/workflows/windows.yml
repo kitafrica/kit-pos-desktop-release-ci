@@ -14,7 +14,11 @@ concurrency:
 jobs:
   windows:
     if: github.repository == 'kitafrica/kit-pos-desktop-release-ci' && github.ref == 'refs/heads/main'
-    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
     environment: windows-check
     timeout-minutes: 60
     steps:

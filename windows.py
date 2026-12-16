@@ -23,7 +23,7 @@ def fetch_source(directory):
         if stream.geturl() != url:
             raise SystemExit("Unexpected archive redirect")
         shutil.copyfileobj(stream, destination)
-    subprocess.run(["tar.exe", "-xzf", archive, "-C", directory, "--strip-components", "1"],
+    subprocess.run(["tar", "-xzf", archive, "-C", directory, "--strip-components", "1"],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     archive.unlink()
 
@@ -42,8 +42,13 @@ def build(directory):
         if result.returncode:
             raise SystemExit(label + " failed")
 
+    if os.name != "nt":
+        run("Locked dependencies", "npm", "ci")
+        run("Updater tests", "npm", "run", "test:update")
+        return
     run("Locked dependencies", "npm.cmd", "ci")
-    run("Updater tests", "npm.cmd", "run", "test:update")
+    env["KIT_REQUIRE_PWSH"] = "1"
+    run("Windows update helper", "node", "--test", "scripts/tests/update-helper-dryrun.test.mjs")
     run("Compile", "npm.cmd", "run", "build")
     run("Fetch QZ Tray", "curl.exe", "--fail", "--location", "--retry", "3", "--output",
         "build/qz-tray-setup.exe", "https://github.com/qzind/tray/releases/download/v2.3.0/qz-tray-2.3.0%2B1-x86_64.exe")
