@@ -1,0 +1,30 @@
+name: Test and package Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/windows.yml
+      - windows.py
+      - revision.sha256
+permissions:
+  contents: read
+concurrency:
+  group: windows-main
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.repository == 'kitafrica/kit-pos-desktop-release-ci' && github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    environment: windows-check
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check the approved revision, test and package
+        env:
+          ARCHIVE_URL: ${{ secrets.APPROVED_SOURCE_URL }}
+        run: python -I windows.py
